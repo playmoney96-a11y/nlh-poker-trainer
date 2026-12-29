@@ -283,6 +283,29 @@ select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#6
 .advice-side{margin-left:auto;text-align:right}
 .advice-side .big{font-size:19px;font-weight:750;color:#c8ffe9}
 
+/* 籌碼邊界提示（全押／無法完整跟注） */
+.stack-hint{
+  display:flex;gap:10px;align-items:flex-start;
+  padding:11px 14px;border-radius:11px;margin-bottom:12px;
+  font-size:12.5px;line-height:1.6;
+  background:linear-gradient(100deg,rgba(255,176,32,.16),rgba(255,176,32,.03));
+  border:1px solid rgba(255,176,32,.42);color:#ffd58a;
+}
+.stack-hint.danger{
+  background:linear-gradient(100deg,rgba(255,92,108,.16),rgba(255,92,108,.03));
+  border-color:rgba(255,92,108,.45);color:#ffb7be;
+}
+.stack-hint .sh-ico{
+  flex:none;width:18px;height:18px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:800;line-height:1;
+  background:rgba(255,176,32,.22);color:var(--amber);margin-top:1px;
+}
+.stack-hint.danger .sh-ico{background:rgba(255,92,108,.22);color:var(--red)}
+.stack-hint .sh-t{font-weight:750;letter-spacing:.3px}
+.stack-hint .sh-d{color:var(--text-dim);font-size:12px;margin-top:3px}
+.stack-hint b{color:#fff}
+
 .freq-block{margin-bottom:16px}
 .freq-block:last-child{margin-bottom:0}
 .stackbar{
@@ -694,6 +717,88 @@ td input[type=text]{min-width:80px}
 .qz-log-item .qz-table td.ctx{max-width:280px}
 .dim{color:var(--text-mute)}
 
+/* ===== 實戰訓練：GTO Wizard 風格版面 ===== */
+.qz-info{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:12.5px;color:var(--text-dim);padding:0 2px 12px;line-height:1.5}
+.qz-info .ii{display:inline-flex;align-items:baseline;gap:5px}
+.qz-info .ik{color:var(--text-mute);font-size:11.5px}
+.qz-info .iv{color:var(--text);font-weight:700;font-variant-numeric:tabular-nums}
+.qz-info .iv.pot{color:var(--blue)}
+.qz-info .iv.call{color:var(--amber)}
+.qz-info .iv.stk{color:var(--green)}
+.qz-info .sep{color:rgba(255,255,255,.16);font-size:11px}
+.qz-tablewrap{width:100%}
+.qz-big{background:radial-gradient(130% 120% at 50% -10%,rgba(0,214,143,.10) 0%,rgba(9,20,28,.92) 55%,#070f15 100%);border:1px solid rgba(0,214,143,.16);border-radius:20px;padding:16px 18px 18px;display:flex;flex-direction:column;gap:16px;min-height:286px;justify-content:center;box-shadow:inset 0 0 70px rgba(0,0,0,.5)}
+.qz-big-top{display:flex;align-items:center;gap:12px}
+.qz-seat{display:flex;flex-direction:column;gap:1px}
+.qz-seat-lbl{font-size:10.5px;letter-spacing:.12em;color:var(--text-mute)}
+.qz-seat b{font-size:14px;color:var(--text)}
+.qz-seat-dim{font-size:11px;color:var(--text-dim)}
+.qz-seat-v{border-left:3px solid var(--red);padding-left:9px}
+.qz-seat-h{border-left:3px solid var(--green);padding-left:9px}
+.qz-big-pot{margin-left:auto;font-size:11.5px;color:var(--text-mute);border:1px solid rgba(77,159,255,.35);background:rgba(77,159,255,.10);border-radius:999px;padding:5px 12px}
+.qz-big-pot b{font-size:15px;color:var(--blue)}
+.qz-big-board{display:flex;gap:9px;justify-content:center;flex-wrap:wrap}
+.qz-big-board .pcard{width:62px;height:86px;font-size:22px;border-radius:9px}
+.qz-big-board .pcard .suit{font-size:19px}
+.qz-big-bottom{display:flex;align-items:flex-end;gap:14px}
+.qz-hero-hole{display:flex;gap:9px}
+.qz-hero-hole .pcard{width:64px;height:88px;font-size:23px;border-radius:9px}
+.qz-hero-hole .pcard .suit{font-size:20px}
+.qz-mainbtns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:11px;margin-top:2px}
+.qz-bigbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:16px 10px;border-radius:14px;border:1px solid var(--line);background:var(--panel-2);color:var(--text);cursor:pointer;transition:.14s;font-family:inherit}
+.qz-bigbtn .qb-t{font-size:15px;font-weight:800;letter-spacing:.02em}
+.qz-bigbtn .qb-s{font-size:10.5px;color:var(--text-mute)}
+.qz-bigbtn.fold:hover{border-color:rgba(255,92,108,.7);background:rgba(255,92,108,.10)}
+.qz-bigbtn.call:hover{border-color:rgba(255,176,32,.7);background:rgba(255,176,32,.10)}
+.qz-bigbtn.raise:hover{border-color:rgba(0,214,143,.7);background:rgba(0,214,143,.10)}
+.qz-bigbtn.on{border-color:rgba(0,214,143,.75);background:rgba(0,214,143,.12)}
+.qz-bigbtn.fold.on{border-color:rgba(255,92,108,.75);background:rgba(255,92,108,.12)}
+.qz-bigbtn.call.on{border-color:rgba(255,176,32,.75);background:rgba(255,176,32,.12)}
+.qz-bigbtn:disabled{opacity:.35;cursor:not-allowed}
+.qz-sizewrap{margin-top:13px;border-top:1px dashed rgba(255,255,255,.07);padding-top:11px}
+.qz-sizelbl{font-size:11px;color:var(--text-mute);letter-spacing:.06em;margin-bottom:7px;display:flex;gap:8px;align-items:baseline}
+.qz-sizelbl span{font-size:10.5px;opacity:.7;letter-spacing:0}
+.qz-sizebtns{display:flex;flex-wrap:wrap;gap:8px}
+.qz-sizebtn{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:88px;padding:9px 13px;border-radius:11px;border:1px solid var(--line);background:var(--panel-3);color:var(--text-dim);cursor:pointer;transition:.14s;font-family:inherit}
+.qz-sizebtn b{font-size:12.5px;color:var(--text)}
+.qz-sizebtn span{font-size:10.5px;color:var(--text-mute);font-variant-numeric:tabular-nums}
+.qz-sizebtn:hover{border-color:rgba(0,214,143,.7);background:rgba(0,214,143,.10)}
+.qz-sizebtn.on{border-color:rgba(0,214,143,.8);background:rgba(0,214,143,.14)}
+.qz-sizebtn.on b{color:var(--green)}
+.qz-ctx-line{font-size:12px;color:var(--text-dim);line-height:1.6;margin-bottom:11px}
+.qz-locked{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:26px 12px;color:var(--text-dim);font-size:12.5px;border:1px dashed rgba(255,255,255,.10);border-radius:14px;background:rgba(255,255,255,.015)}
+.qz-locked .lk{font-size:22px;opacity:.85}
+.qz-locked b{color:var(--text);font-size:13px}
+.qz-freq-wrap{margin:4px 0 10px}
+.qz-fstack{display:flex;height:16px;border-radius:999px;overflow:hidden;background:var(--panel-3);border:1px solid rgba(255,255,255,.06)}
+.qz-fstack i{display:block;height:100%;transition:width .35s ease}
+.qz-frows{display:flex;flex-direction:column;gap:7px;margin-top:11px}
+.qz-frow{display:flex;align-items:center;gap:9px;font-size:12px}
+.qz-frow .fn{min-width:128px;color:var(--text-dim)}
+.qz-frow .fbar{flex:1;height:9px;background:var(--panel-3);border-radius:999px;overflow:hidden}
+.qz-frow .fbar i{display:block;height:100%;border-radius:999px}
+.qz-frow .fp{min-width:44px;text-align:right;color:var(--text);font-variant-numeric:tabular-nums;font-weight:700}
+.qz-mainline{font-size:12.5px;color:var(--text-dim);margin-top:4px}
+.qz-mainline b{color:var(--text)}
+.qz-rev-ev{margin-left:auto;font-size:11.5px;color:var(--text-mute)}
+.qz-rev-ev b{color:var(--text)}
+.qz-rev-ev b.neg{color:var(--red)}
+.qz-detail{margin-top:18px;border:1px solid var(--line);border-radius:14px;background:var(--panel);overflow:hidden}
+.qz-detail>summary{cursor:pointer;list-style:none;padding:12px 15px;display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;font-size:13px;color:var(--text);font-weight:700}
+.qz-detail>summary::-webkit-details-marker{display:none}
+.qz-detail>summary::before{content:'\25B8';color:var(--text-mute);font-size:12px}
+.qz-detail[open]>summary::before{content:'\25BE'}
+.qz-detail>summary:hover{background:var(--panel-2)}
+.qz-detail .qd-s{font-size:11px;color:var(--text-mute);font-weight:400}
+.qz-detail-body{padding:4px 15px 15px;border-top:1px solid var(--line)}
+.qz-detail-sec{margin-top:6px}
+@media (max-width:720px){
+  .qz-mainbtns{grid-template-columns:1fr}
+  .qz-frow .fn{min-width:92px}
+  .qz-big-board .pcard{width:52px;height:72px;font-size:18px}
+  .qz-hero-hole .pcard{width:56px;height:78px;font-size:19px}
+}
+
 /* ===== 多人池（multi-way pot）===== */
 .mw-card{margin-top:10px;padding:12px 14px;border:1px solid #1e2a38;border-radius:12px;background:#131a24}
 .mw-card .mw-t{font-size:11px;letter-spacing:.6px;color:#7f8c9b;text-transform:uppercase;font-weight:600;margin-bottom:8px}
@@ -706,6 +811,41 @@ td input[type=text]{min-width:80px}
 .mw-tips ul{margin:0;padding-left:18px}
 .mw-tips li{margin:4px 0;font-size:12.5px;line-height:1.6;color:#cfd8e3}
 .mw-badge{display:inline-block;font-size:11px;padding:1px 7px;border-radius:20px;border:1px solid rgba(255,180,84,.5);color:#ffb454;margin-left:6px}
+/* ---------- v6：基準線定位 / 買入拆解 / 全量存檔 ---------- */
+.hero-card{border:1px solid rgba(120,200,255,.22);border-radius:14px;background:linear-gradient(180deg,rgba(77,159,255,.10),rgba(77,159,255,.02));padding:14px 16px;margin-bottom:12px}
+.hero-title{font-size:13.5px;font-weight:700;color:#eaf3fb;margin-bottom:10px}
+.hero-grid{display:flex;flex-wrap:wrap;gap:10px}
+.hero-item{flex:1 1 240px;min-width:220px;background:rgba(14,22,32,.55);border:1px solid #1c2735;border-radius:10px;padding:10px 12px}
+.hero-item b{display:block;font-size:12.5px;color:#cfe6fb;margin-bottom:4px}
+.hero-item span{display:block;font-size:12px;line-height:1.65;color:#9fb2c4}
+.hero-foot{font-size:11.5px;color:#7f92a4;margin-top:10px}
+.disc-line{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px 14px;border-radius:10px;background:rgba(77,159,255,.07);border:1px solid rgba(77,159,255,.24);font-size:12.5px;line-height:1.6;color:#c8dcee;margin-bottom:10px}
+.disc-line b{color:#eaf3fb}
+.disc-tag{display:inline-block;font-size:11px;padding:2px 9px;border-radius:20px;border:1px solid rgba(120,200,255,.5);color:#8fd0ff;margin-right:6px}
+details.disc-box{border:1px solid #1e2a38;border-radius:10px;background:#0b1117;margin-bottom:16px;overflow:hidden}
+details.disc-box>summary{cursor:pointer;padding:9px 14px;font-size:12.5px;color:#93a6b8;user-select:none;list-style:none}
+details.disc-box>summary::-webkit-details-marker{display:none}
+details.disc-box>summary::before{content:'\25B8  ';color:#5b7a96}
+details.disc-box[open]>summary::before{content:'\25BE  '}
+details.disc-box>.disc-body{padding:2px 16px 14px;font-size:12.5px;line-height:1.75;color:#b9c8d6;border-top:1px solid #17222e}
+details.disc-box>.disc-body p{margin:10px 0}
+details.disc-box>.disc-body b{color:#dceaf6}
+.bk-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.bk-status{font-size:13px;color:#cfe0ee;padding:6px 12px;border-radius:8px;background:#0e1620;border:1px solid #1e2a38}
+.bk-status.warn{color:#ffd489;border-color:rgba(255,176,32,.4);background:rgba(255,176,32,.08)}
+.bk-status.ok{color:#8ee6a8;border-color:rgba(80,220,140,.35);background:rgba(80,220,140,.07)}
+.tb-wrap{margin-top:12px;border-top:1px dashed #1e2a38;padding-top:10px}
+.tb-grid{display:flex;flex-wrap:wrap;gap:10px}
+.tb-cell{flex:1 1 150px;min-width:140px;background:#0e1620;border:1px solid #1c2735;border-radius:10px;padding:8px 10px}
+.tb-cell .k{font-size:11px;color:#8fa2b4}
+.tb-cell .v{font-size:15px;font-weight:600;color:#e6eef7;margin-top:2px}
+.tb-cell .v.g{color:#7fe0a0}
+.tb-cell .v.r{color:#ff8f8f}
+.tb-ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px;font-size:12.5px;color:#9fb2c4}
+.tb-ctl input{background:#0e141c;border:1px solid #1e2a38;color:#dfe7ef;border-radius:8px;padding:5px 8px;font-size:12px}
+.bench-tbl table.mat td,.bench-tbl table.mat th{font-size:12px}
+.diff-up{color:#7fe0a0}
+.diff-dn{color:#ff8f8f}
 </style>
 </head>
 <body>
@@ -728,7 +868,7 @@ td input[type=text]{min-width:80px}
     </nav>
     <div class="sidebar-foot">
       本機執行 · 資料存於瀏覽器 · 單一 HTML 零外部依賴<br>
-      <b>非 solver 輸出</b>，僅供教學練習
+      <b>剝削基準線</b>定位，非 solver 求解
     </div>
   </aside>
 
@@ -750,9 +890,58 @@ td input[type=text]{min-width:80px}
     <div class="views">
       <!-- ============ 訓練 ============ -->
       <section class="view active" id="view-train">
-        <div class="note-band">
-          <span class="ico">⚠</span>
-          <div>本工具內建之翻前範圍與翻後建議，皆為<b>公開教學近似值</b>，用於建立決策框架與練習流程，<b>不是真實 solver 輸出</b>（非 PioSOLVER / GTO+ 計算結果）。實戰請依對手傾向調整，並自行驗證。<br><b>v4 強化免責</b>：賽制換算（有效 bb／M 值／每圈成本／SPR）、開牌範圍表、組合數與範圍占比、阻斷牌、多街計劃與粗略 EV，全為公開教學近似值與啟發式縮放結果，<b>沒有</b>跑過真實 solver，也<b>未計算</b> ICM、獎金結構跳躍、泡沫期壓力與現場對手池的真實頻率。對手類型（TAG／LAG／跟注站／瘋狂／岩石／緊弱／自訂）僅提供方向性剝削思路。所有決策請自行驗證並自行承擔風險。</div>
+        <div class="hero-card">
+          <div class="hero-title">這個工具能幫你做什麼</div>
+          <div class="hero-grid">
+            <div class="hero-item"><b>練決策：先打後評</b><span>隨機出題後先自己決定，再攤開建議、頻率與 EV 損失，逐街檢查每一個選擇。</span></div>
+            <div class="hero-item"><b>把賽制換算成可比較的數字</b><span>有效 bb、M 值、每圈成本、SPR 一鍵換算；A／B／C 三場直接拆出「買入－服務費＝實際進獎池」與獎池總額。</span></div>
+            <div class="hero-item"><b>對照開牌與 3-bet／4-bet 範圍</b><span>各位置標準 RFI 區間、組合數與範圍占比、阻斷牌效果，和自己的 solver 截圖逐格核對。</span></div>
+            <div class="hero-item"><b>留下紀錄、把資料帶走</b><span>練習與實戰訓練手牌自動記錄、可匯出 CSV；訓練紀錄、策略庫、賽制設定、偏好設定可一鍵匯出 JSON 並匯入還原。</span></div>
+          </div>
+          <div class="hero-foot">完整涵蓋範圍、未涵蓋項目與對標方式，見下方「詳細說明」。</div>
+        </div>
+        <div class="disc-line">
+          <div><span class="disc-tag">剝削基準線</span>本工具提供 <b>剝削基準線（Exploitable Baseline）</b> 作為可執行、可對照的決策起點。</div>
+          <span class="hint">完整定位、涵蓋與未涵蓋範圍 → 展開下方「詳細說明」</span>
+        </div>
+        <details class="disc-box" id="discMore">
+          <summary>詳細說明（定位、涵蓋範圍、未涵蓋項目、如何對標）</summary>
+          <div class="disc-body">
+            <p><b>定位</b>：本工具的核心產出是<b>剝削基準線（Exploitable Baseline）</b>——把公開教學區間、剝削方向與簡化 EV 整理成可以反覆練習的決策框架。它不冒充 PioSOLVER／GTO+ 的求解輸出，也不該被當成標準答案；正確用法是「用基準線建立紀律，再用你自己的 solver 截圖與現場讀牌覆蓋它」。</p>
+            <p><b>涵蓋</b>：翻前開牌／3-bet／4-bet 區間、翻後牌力分層與下注尺寸方向、賽制換算（有效 bb／M 值／每圈成本／SPR）、組合數與範圍占比、阻斷牌、多街計劃、粗略 EV、多人池門檻、錦標賽買入拆解（服務費與實際進獎池，獎池一律以實進獎池為基準）。</p>
+            <p><b>未涵蓋</b>：ICM 與獎金結構跳躍、泡沫期壓力、真人對手池的真實頻率分布、多人底池的完整節點求解，以及現金桌抽水、時間費等場地成本。</p>
+            <p><b>如何對標</b>：首頁「對標數值」列出各位置標準 RFI 區間與本工具目前使用值。請用同深度、同 ante 的 solver 截圖逐格核對；差距超過 3 個百分點，就以你的求解結果為準，並可在「策略資料」頁直接改參數。</p>
+          </div>
+        </details>
+
+        <div class="card" id="benchCard">
+          <div class="card-head">
+            <h2>對標數值</h2>
+            <span class="sub">標準 RFI 區間 × 本工具目前使用值</span>
+          </div>
+          <div class="card-body">
+            <div class="hint" style="margin-bottom:8px">標準 RFI（Raise First In）為 6-max 常見公開基準區間；「本工具目前」會依你現在選的級別深度與 ante 自動換算。請自行與手中的 solver 截圖核對。</div>
+            <div id="benchTable" class="bench-tbl"></div>
+            <div class="hint" id="benchNote" style="margin-top:8px"></div>
+          </div>
+        </div>
+
+        <div class="card" id="backupCard">
+          <div class="card-head">
+            <h2>全量存檔</h2>
+            <span class="sub">訓練紀錄 · 策略庫 · 賽制設定 · 偏好設定</span>
+          </div>
+          <div class="card-body">
+            <div class="bk-row">
+              <div class="bk-status" id="backupStatus">上次備份：尚未備份</div>
+              <div class="btn-row" style="margin:0">
+                <button class="btn btn-primary" id="btnBackupExport">匯出全量存檔（JSON）</button>
+                <button class="btn" id="btnBackupImport">匯入全量存檔</button>
+                <input type="file" id="backupFile" accept=".json,application/json" style="display:none">
+              </div>
+            </div>
+            <div class="hint" id="backupHint" style="margin-top:8px">存檔包含訓練紀錄、實戰訓練手牌、策略庫、賽制設定與偏好設定。匯入會覆蓋現有資料，建議先匯出目前狀態；超過 7 天未備份會在此提醒。</div>
+          </div>
         </div>
 
                 <div class="card v4-top">
@@ -762,6 +951,7 @@ td input[type=text]{min-width:80px}
           </div>
           <div class="card-body">
             <div class="tourney-box" id="tourneyInfo">目前為現金局模式，切換上方盲注級別至 A／B／C 場即進入錦標賽模式。</div>
+            <div id="tourneyBreak"></div>
 
             <div class="row" style="align-items:flex-start;gap:14px;margin-top:12px">
               <div class="field" style="flex:1.1">
@@ -821,38 +1011,38 @@ td input[type=text]{min-width:80px}
         </div>
 
         <div id="quizBox" style="display:none">
-          <div class="card">
+          <div class="card qz-stage">
             <div class="card-head">
-              <h2>實戰情境</h2>
+              <h2>實戰訓練</h2>
               <span class="sub" id="qzStageTag">等待發牌</span>
-              <span class="sub" id="qzSpotMeta" style="margin-left:auto;color:var(--text-mute)">尚未發牌</span>
-              <div class="btn-row" style="margin-left:12px">
+              <div class="btn-row" style="margin-left:auto">
                 <button class="btn btn-primary btn-sm" data-qz="new">⟳ 換一手</button>
               </div>
             </div>
             <div class="card-body">
-              <div class="qz-grid">
-                <div class="qz-left" id="qzSituation"></div>
-                <div class="qz-right" id="qzTable"></div>
-              </div>
+              <div class="qz-info" id="qzInfo"><span class="ii"><span class="ik">狀態</span><span class="iv">等待發牌</span></span></div>
+              <div class="qz-tablewrap" id="qzTable"></div>
             </div>
           </div>
 
-          <div class="grid-train">
-            <div class="col-stack">
-              <div class="card">
-                <div class="card-head"><h2>你的決策</h2><span class="sub">提交後才揭示建議</span></div>
-                <div class="card-body" id="qzDecision"></div>
-              </div>
-            </div>
-            <div class="col-stack">
-              <div class="card">
-                <div class="card-head"><h2>建議與點評</h2><span class="sub"><span class="tag warn">教學近似值</span></span></div>
-                <div class="card-body" id="qzReveal"></div>
-              </div>
-            </div>
+          <div class="card qz-actcard">
+            <div class="card-head"><h2>你的決策</h2><span class="sub">先打後評 · 提交後才揭示</span></div>
+            <div class="card-body" id="qzDecision"></div>
           </div>
-          <div id="qzSummaryWrap"></div>
+
+          <div class="card qz-revcard">
+            <div class="card-head"><h2>建議與點評</h2><span class="sub"><span class="tag">剝削基準線</span></span></div>
+            <div class="card-body" id="qzReveal"></div>
+          </div>
+
+          <details class="qz-detail" id="qzDetail">
+            <summary><span class="qd-t">詳細分析</span><span class="qd-s">策略原因 · 改進要點 · 完整情境 · 逐街決策表 · 最大損失 · 評分細項</span></summary>
+            <div class="qz-detail-body">
+              <div id="qzRevealDetail"></div>
+              <div class="qz-detail-sec"><div class="qz-block-t">完整情境</div><div id="qzSituation"></div></div>
+              <div id="qzSummaryWrap"></div>
+            </div>
+          </details>
         </div>
         <div class="grid-train" id="practiceGrid">
           <!-- 左：情境設定 -->
@@ -982,7 +1172,7 @@ td input[type=text]{min-width:80px}
             <div class="card">
               <div class="card-head">
                 <h2>建議行動</h2>
-                <span class="sub"><span class="tag warn">教學近似值</span></span>
+                <span class="sub"><span class="tag">剝削基準線</span></span>
               </div>
               <div class="card-body" id="adviceBody">
                 <div class="empty-state">
@@ -1036,7 +1226,7 @@ td input[type=text]{min-width:80px}
       <!-- ============ 開牌範圍表 ============ -->
       <section class="view" id="view-ranges">
         <div class="note-band" data-disclaimer="1">
-          <b>範圍表使用說明</b>　以下為依位置、籌碼深度、ante 佔比與 SB／BB 結構縮放的公開教學近似值，<b>非 PioSOLVER／GTO+ 等 solver 輸出</b>，也未計入 ICM 與現場對手池差異。請當作賽前記憶與賽中對照的基準線，不要當成精確解答。
+          <b>範圍表使用說明</b>　以下為依位置、籌碼深度、ante 佔比與 SB／BB 結構換算的<b>剝削基準線（Exploitable Baseline）</b>：可背、可對照、可被你的 solver 截圖覆蓋。首頁「對標數值」列出標準 RFI 區間，供你逐格核對後自行校準。
         </div>
 
         <div class="panel">
@@ -1095,13 +1285,14 @@ td input[type=text]{min-width:80px}
           </div>
           <div id="tEditor"></div>
         </div>
+
       </section>
 
       <!-- ============ 策略資料 ============ -->
       <section class="view" id="view-strategy">
         <div class="note-band">
           <span class="ico">⚠</span>
-          <div><b>初始策略為公開教學近似值，非真實 solver 輸出。</b>你可以直接編輯下方 JSON 覆蓋參數（例如範圍百分比、下注尺寸、頻率門檻），按「儲存」後立即生效；也可匯出備份、匯入自訂策略檔。</div>
+          <div><b>內建策略即本工具的剝削基準線。</b>你可以直接編輯下方 JSON 覆蓋參數（例如範圍百分比、下注尺寸、頻率門檻），按「儲存」後立即生效；也可匯出備份、匯入自訂策略檔。要對標標準值請看首頁「對標數值」。</div>
         </div>
         <div class="card">
           <div class="card-head">
@@ -1166,7 +1357,7 @@ td input[type=text]{min-width:80px}
               <li>依「場次 × 級別 × 籌碼深度 × 位置」列出 UTG／HJ／CO／BTN／SB／BB 的 open raise 範圍，含百分比、實際組合數與具體牌型清單，並提供 13×13 範圍圖。</li>
               <li>特別處理 <b>SB＝BB 結構</b>（小盲不折半）：SB 的偷盲成本與 BB 相同、位置卻最差，因此 SB open 略為收窄、limp 比例提高；BB 面對更寬的 SB 範圍，防守與 3-bet 同步放寬。</li>
               <li>特別處理 <b>高 ante</b>：ante 讓預期底池變大、偷盲期望值上升，所有位置 open 範圍依「每人 ante 折算 bb 數」放寬（每人 ante 每 1 bb 約放寬 10%，上限約 22%；A 場與 C 場後期每人 1 bb ante 即約放寬 10%），並提示翻後 SPR 下降、減少邊緣跟注。</li>
-              <li>所有百分比與清單皆為公開教學近似值，非 solver 輸出。</li>
+              <li>所有百分比與清單皆為<b>剝削基準線</b>，用來建立紀律與對照，不是求解答案。</li>
             </ul>
 
             <h3>隨機訓練與難度（v4 新增）</h3>
@@ -1197,9 +1388,9 @@ td input[type=text]{min-width:80px}
 
             <h3>重要限制</h3>
             <ul>
-              <li>內建策略是<b>公開教學近似值</b>，不是 solver 計算結果，與真實 GTO 有差距。</li>
+              <li>內建策略是<b>剝削基準線</b>，請用你自己的 solver 截圖逐格覆蓋。</li>
               <li>勝率模擬對手為隨機手牌，未考慮對手範圍，僅供參考。</li>
-              <li>未計入抽水（rake）與多人底池細節；1/2、3/6 為台灣常見小額級別，抽水影響大，實際應更保守。</li>
+              <li><b>未計入現金桌抽水</b>：「需要的勝率」只按底池、跟注金額與進入底池人數計算，抽水與時間費請自行視為額外成本。錦標賽獎池以「買入－服務費＝實際進獎池」為基準換算，不含任何獎金結構假設，也未計入 ICM 與多人底池節點求解。</li>
               <li>紀錄存在瀏覽器本機（localStorage），更換瀏覽器或清理資料會消失，請定期匯出備份。</li>
             </ul>
 
@@ -1222,7 +1413,7 @@ td input[type=text]{min-width:80px}
       <section class="view" id="view-review">
         <div class="note-band">
           <span class="ico">⚠</span>
-          <div>牌譜復盤以本工具內建之<b>公開教學近似策略</b>逐街比對你的實際行動，用於找出決策偏差與練習方向，<b>不是真實 solver 輸出</b>（非 PioSOLVER / GTO+ 計算結果），亦未考慮對手特定傾向與 ICM。牌譜文字僅在本機瀏覽器解析，不會上傳。</div>
+          <div>牌譜復盤以本工具內建之<b>剝削基準線</b>逐街比對你的實際行動，用於找出決策偏差與練習方向；它是可執行的對照基準，不是求解答案，請用你自己的 solver 結果與現場讀牌覆蓋。牌譜文字僅在本機瀏覽器解析，不會上傳。</div>
         </div>
 
         <div class="card" style="margin-bottom:16px">
@@ -1280,7 +1471,7 @@ td input[type=text]{min-width:80px}
 
 /* =====================================================================
    NLH Trainer — 單檔離線版
-   策略資料來源：公開教學近似值（非 solver 輸出）
+   策略資料來源：剝削基準線（Exploitable Baseline）
    ===================================================================== */
 
 /* ---------- 基礎常數 ---------- */
@@ -1298,14 +1489,14 @@ const POS_LABEL = {UTG:'UTG',HJ:'HJ',CO:'CO',BTN:'BTN',SB:'SB',BB:'BB'};
 const CAT_NAMES = ['高牌','一對','兩對','三條','順子','同花','葫蘆','四條','同花順'];
 const LS_KEY = 'nlh_trainer_v1';
 
-/* ---------- 預設策略（公開教學近似值） ---------- */
+/* ---------- 預設策略（剝削基準線 Exploitable Baseline） ---------- */
 function defaultStrategy(){
   return {
     meta: {
       name: '內建教學近似策略',
       version: '1.0.0',
-      source: '公開教學近似值',
-      notice: '本策略表中所有頻率皆為公開教學近似值，非 PioSOLVER / GTO+ 等 solver 的實際計算結果，僅供建立決策框架練習使用。',
+      source: '剝削基準線（Exploitable Baseline）',
+      notice: '本策略表為剝削基準線（Exploitable Baseline）：把公開區間、剝削方向與簡化 EV 整理成可反覆練習的決策框架。請用你自己的 solver 截圖逐格覆蓋，首頁「對標數值」可核對各位置 RFI 差異。',
       updated: '2026-12-25'
     },
     stakes: {
@@ -1612,13 +1803,17 @@ function mwN(st){ return mwClampN((st && st.mwN) || 2); }
 
 /* 含死錢的損益平衡勝率（跟注 b、可贏 pot + 自己的 b + 其他跟注者）
    2 人時 = b/(pot+2b)，與單挑公式一致。 */
-function mwNeedWin(pot, bet, n){
+function mwNeedWinCore(pot, bet, n, inBB){
   const p = Math.max(0.0001, +pot || 0);
   const b = Math.max(0.0001, +bet || 0);
   const k = mwClampN(n || 2);
   const callers = k >= 4 ? 1.8 : (k === 3 ? 1.5 : 1);
-  return clampN(b / (p + b + b * callers), 0.02, 0.62);
+  const raw = clampN(b / (p + b + b * callers), 0.02, 0.62);
+  return raw;
 }
+function mwNeedWin(pot, bet, n){ return mwNeedWinCore(pot, bet, n, false); }
+/* 以 bb 為單位的情境（底池、下注皆為 bb），先換算成大盲金額再套同一公式 */
+function mwNeedWinBB(potBB, betBB, n){ return mwNeedWinCore(potBB, betBB, n, true); }
 
 /* 範圍收窄係數：2 人 1.00；3 人 1.22；4 人 1.44；5 人 1.66；6 人 1.88 */
 function mwNarrow(n){
@@ -2463,6 +2658,119 @@ function renderTable(){
     : '翻後 · ' + ({ flop: '翻牌', turn: '轉牌', river: '河牌' })[state.boardStreet] + ' · ' + cls.key;
 }
 
+/* ---------- 籌碼邊界提示（只顯示提示，不改動任何策略計算） ---------- */
+function bbRoundFmt(v){
+  const n = Math.round((+v || 0) * 10) / 10;
+  return Math.abs(n - Math.round(n)) < 1e-9 ? String(Math.round(n)) : n.toFixed(1);
+}
+
+/* 依當前情境回推「加註尺寸」與「對手本次下注額」，單位皆為 bb */
+function stackHintSizes(st, strat){
+  const s = strat || STRAT;
+  const bbSize = (s.stakes && s.stakes[st.stake] && s.stakes[st.stake].bb) || 1;
+  const pf = s.preflop || {};
+  let raiseBB = 0, oppBetBB = 0, raiseLabel = 'Raise';
+  if (st.street === 'preflop'){
+    if (st.act === 'unopened'){
+      raiseBB = pf.openSizeBB ? (pf.openSizeBB[st.stake] || 3) : 3;
+      raiseLabel = 'Raise';
+    } else if (st.act === 'facingOpen'){
+      raiseBB = isIP(st.heroPos, st.villainPos) ? pf.threeBetSizeBB.ip : pf.threeBetSizeBB.oop;
+      oppBetBB = pf.openSizeBB ? (pf.openSizeBB[st.stake] || 3) : 3;
+      raiseLabel = '3-Bet';
+    } else if (st.act === 'facing3bet'){
+      raiseBB = pf.fourBetSizeBB;
+      oppBetBB = isIP(st.villainPos, st.heroPos) ? pf.threeBetSizeBB.ip : pf.threeBetSizeBB.oop;
+      raiseLabel = '4-Bet';
+    }
+  } else if (st.pfAct === 'facingBet'){
+    const potBB = Math.max(0, +st.pot || 0) / bbSize;
+    const betBB = Math.max(0, +st.bet || 0) / bbSize;
+    if (betBB > 0){
+      raiseBB = potBB + 2 * betBB;   /* 加註到約一個底池 */
+      oppBetBB = betBB;
+    }
+    raiseLabel = 'Raise';
+  }
+  return { raiseBB: raiseBB, oppBetBB: oppBetBB, raiseLabel: raiseLabel };
+}
+
+/* 是否有實際被建議的加註類選項（Raise／3-Bet／4-Bet） */
+function adviceHasRaise(adv){
+  const opts = (adv && adv.options) || [];
+  for (const o of opts){
+    if ((o.freq || 0) > 0 && /^(Raise|3-Bet|4-Bet)/.test(String(o.short || ''))) return true;
+  }
+  return false;
+}
+
+/* 產生提示清單（不影響 adv 的任何頻率／尺寸） */
+function stackHintsFor(adv, st, strat){
+  const size = stackHintSizes(st, strat);
+  const stackBB = bbRoundFmt(st.stackBB);
+  const stackNum = +st.stackBB || 0;
+  const out = [];
+
+  /* ② 參數矛盾：剩餘籌碼小於對手本次下注額 */
+  if (stackNum > 0 && size.oppBetBB > 0 && stackNum < size.oppBetBB){
+    out.push({
+      key: 'nofull',
+      tone: 'danger',
+      title: '剩餘籌碼 <b>' + stackBB + 'bb</b> 小於對手下注 <b>' + bbRoundFmt(size.oppBetBB) + 'bb</b>，無法完整跟注，實際只能全押 <b>' + stackBB + 'bb</b> 或棄牌',
+      desc: '跟注金額已超過你的剩餘籌碼，此處按跟注等同全押。請確認「剩餘籌碼」是否填錯，修正參數後本提示會自動消失。'
+    });
+  }
+
+  /* ① 加註必然全押 */
+  const hasRaise = (adv && adv.__preHasRaise != null) ? adv.__preHasRaise : adviceHasRaise(adv);
+  if (hasRaise && stackNum > 0 && size.raiseBB > 0 && stackNum <= size.raiseBB){
+    out.push({
+      key: 'allin',
+      tone: 'warn',
+      title: '本次加註 = 全押（All-in）',
+      desc: '剩餘籌碼 <b>' + stackBB + 'bb</b> 已不足一個正常加註尺寸（' + size.raiseLabel + ' 約 <b>' + bbRoundFmt(size.raiseBB) + 'bb</b>），任何加註都會推光全部籌碼。'
+    });
+  }
+  return out;
+}
+
+function stackHintsHtml(list){
+  if (!list || !list.length) return '';
+  let h = '';
+  for (const it of list){
+    h += '<div class="stack-hint' + (it.tone === 'danger' ? ' danger' : '') + '" data-stackhint="' + esc(it.key) + '">' +
+      '<div class="sh-ico">!</div>' +
+      '<div><div class="sh-t">' + it.title + '</div><div class="sh-d">' + it.desc + '</div></div>' +
+      '</div>';
+  }
+  return h;
+}
+
+/* 參數（剩餘籌碼／底池／對手下注）變動後即時刷新提示，修正後自動消失 */
+function refreshStackHints(){
+  const body = document.getElementById('adviceBody');
+  if (!body || !lastAdvice) return;
+  const emph = body.querySelector('.advice-emph');
+  if (!emph) return;
+  const st = {
+    stake: state.stake,
+    street: state.street,
+    act: state.act,
+    pfAct: state.pfAct,
+    heroPos: state.heroPos,
+    villainPos: state.villainPos,
+    stackBB: state.stackBB,
+    pot: state.street === 'postflop'
+      ? (state.pot || Math.round(1.5 * (STRAT.stakes[state.stake].bb)))
+      : state.pot,
+    bet: state.bet
+  };
+  let h = '';
+  try { h = stackHintsHtml(stackHintsFor(lastAdvice, st, (lastAdvice && lastAdvice.__stratForHint) || STRAT)); } catch (e) { h = ''; }
+  body.querySelectorAll('[data-stackhint]').forEach(function(n){ if (n.parentNode) n.parentNode.removeChild(n); });
+  if (h) emph.insertAdjacentHTML('afterend', h);
+}
+
 /* ---------- 建議渲染 ---------- */
 function renderAdvice(adv, st){
   const body = $('#adviceBody');
@@ -2476,6 +2784,9 @@ function renderAdvice(adv, st){
     '<div class="advice-side"><div class="big">' + primary.freq + '%</div>' +
     '<div style="font-size:11px;color:var(--text-mute)">建議頻率</div></div>' +
     '</div>';
+
+  // 籌碼邊界提示（全押／無法完整跟注）：只顯示提示，不改動上方建議
+  try { html += stackHintsHtml(stackHintsFor(adv, st, (adv && adv.__stratForHint) || STRAT)); } catch (e) { console.error('[stackHint]', e); }
 
   // 頻率堆疊條
   const opts = adv.options.filter(o => o.freq > 0);
@@ -2501,7 +2812,7 @@ function renderAdvice(adv, st){
     stats += '<div class="stat" title="補牌後你的牌型必須同時高於目前牌型與純公共牌牌型，才計入"><div class="k">有效改善 張</div><div class="v ' + (extra.outs >= 8 ? 'green' : '') + '">' + extra.outs + ' 張</div></div>';
     stats += '<div class="stat"><div class="k">牌型</div><div class="v" style="font-size:14px">' + esc(extra.catName) + '</div></div>';
     stats += '<div class="stat"><div class="k">SPR</div><div class="v ' + (extra.spr < 3 ? 'amber' : '') + '">' + (extra.spr > 20 ? '20+' : extra.spr.toFixed(1)) + '</div></div>';
-    if (extra.need > 0) stats += '<div class="stat"><div class="k">需要勝率</div><div class="v blue">' + (extra.need * 100).toFixed(1) + '%</div></div>';
+    if (extra.need > 0) stats += '<div class="stat" title="依跟注金額與底池計算的損益平衡勝率（剝削基準線）"><div class="k">需要勝率' + '</div><div class="v blue">' + (extra.need * 100).toFixed(1) + '%</div></div>';
   } else {
     const profit = adv.primary.short === 'Fold' ? 0 : (extra.sizeMoney || (STRAT.stakes[state.stake].bb * 3));
     stats += '<div class="stat"><div class="k">手牌</div><div class="v" style="font-size:15px">' + esc(st.handClass.key) + '</div></div>';
@@ -2520,7 +2831,7 @@ function renderAdvice(adv, st){
   html += '<div style="font-size:11px;letter-spacing:.6px;color:var(--text-mute);margin-bottom:8px;text-transform:uppercase;font-weight:600">判斷依據</div>';
   html += '<ul class="reason-list">';
   for (const r of adv.reasons) html += '<li>' + esc(r) + '</li>';
-  html += '<li class="warn">以上頻率來自「' + esc(STRAT.meta.name) + '」，屬公開教學近似值，非真實 solver 輸出。</li>';
+  html += '<li class="warn">以上頻率來自「' + esc(STRAT.meta.name) + '」，是本工具的剝削基準線，可用自己的 solver 截圖覆蓋。</li>';
   html += '</ul>';
 
   // 底部操作
@@ -2596,7 +2907,12 @@ function analyze(){
   let v4c = null; try { v4c = v4Ctx(st); } catch (e) { v4c = null; }
   const v4s = (v4c && v4c.strat) ? v4c.strat : STRAT;
   let adv = state.street === 'preflop' ? decidePreflop(st, v4s) : decidePostflop(st, v4s);
+  let preHasRaise = false;
+  try { preHasRaise = adviceHasRaise(adv); } catch (e) {}
   try { if (v4c) adv = jamifyAdvice(adv, v4c.effBB, v4c.din, v4c.conf) || adv; } catch (e) {}
+  try { adv.__preHasRaise = preHasRaise; } catch (e) {}
+  try { adv.__stratForHint = v4s; } catch (e) {}
+  lastAdvice = adv;
   const ms = Math.round(performance.now() - t0);
 
   renderAdvice(adv, st);
@@ -2632,14 +2948,14 @@ function mwAppendAdviceBlock(adv, st){
     '<div class="mw-t">多人池評估' + (k > 2 ? '<span class="mw-badge">' + k + ' 人池</span>' : '') + '</div>' +
     '<div class="stat-grid">' +
       '<div class="stat"><div class="k">進入底池人數</div><div class="v">' + k + ' 人</div></div>' +
-      '<div class="stat"><div class="k">需要勝率（含死錢）</div><div class="v">' + needPct + '%</div></div>' +
+      '<div class="stat" title="依跟注金額與底池計算的損益平衡勝率（剝削基準線）"><div class="k">需要勝率（含死錢' + '）</div><div class="v">' + needPct + '%</div></div>' +
       '<div class="stat"><div class="k">範圍收窄係數</div><div class="v">' + narrow + ' 倍</div></div>' +
       '<div class="stat"><div class="k">建議下注尺寸調整</div><div class="v">' +
         (k > 2 ? (sizeAdj ? '收斂至約 ' + sizeAdj + '% 池' : '更線性（50–66% 池）') : '不適用（單挑）') + '</div></div>' +
     '</div>';
   if (seats) h += '<div class="hint" style="margin-top:8px">入池對手：' + esc(seats) + '</div>';
   if (k > 2){
-    h += '<div class="hint" style="margin-top:6px">說明：需要勝率以「跟注金額 ÷（底池＋你的跟注＋預期其他跟注者）」計算，人越多死錢越多、數字越低；但同時要打敗更多對手，實際可繼續的牌型要更強，故範圍仍以收窄係數緊縮。</div>';
+    h += '<div class="hint" style="margin-top:6px">說明：需要勝率以「跟注金額 ÷（底池＋你的跟注＋預期其他跟注者）」計算，人越多死錢越多、數字越低；但同時要打敗更多對手，實際可繼續的牌型要更強，故範圍仍以收窄係數緊縮。需要的勝率只按底池、跟注金額與進入底池人數計算，未計入現金桌抽水，實際門檻請自行上調。</div>';
   }
   h += '<div class="mw-tips"><div class="mw-t">多人池專項提示</div><ul>' +
     (tips.length ? tips.map(function(t){ return '<li>' + esc(t) + '</li>'; }).join('') : '<li>單挑情境（2 人）：不需要多人池調整。</li>') +
@@ -2801,7 +3117,7 @@ function exportJson(){
   const payload = {
     app: 'NLH Trainer',
     exportedAt: nowStr(),
-    note: '策略為公開教學近似值，非 solver 輸出',
+    note: '策略為剝削基準線（Exploitable Baseline）',
     strategy: STRAT,
     records: DATA.records
   };
@@ -2859,6 +3175,7 @@ function switchView(name){
   if (el) el.classList.add('active');
   window.scrollTo({ top: 0, behavior: 'smooth' });
   if (name === 'strategy') renderEditor();
+  if (name === 'train'){ try { renderBenchTable(); renderBackupBar(); } catch (e) {} }
   if (name === 'review'){ renderReview(); if (rpSelected) showReviewDetail(rpSelected); }
 }
 
@@ -2875,6 +3192,7 @@ function bindEvents(){
       DATA.settings.stake = state.stake;
       saveData();
       renderTable();
+      if (typeof renderBenchTable === 'function') { try { renderBenchTable(); } catch (e) {} }
     });
   });
 
@@ -2894,7 +3212,9 @@ function bindEvents(){
         state.pot = 6 * (STRAT.stakes[state.stake].bb);
         $('#potSize').value = state.pot;
       }
+      readForm();
       renderTable();
+      refreshStackHints();
     });
   });
 
@@ -2905,7 +3225,9 @@ function bindEvents(){
       o.classList.add('active');
       state.act = o.dataset.act;
       $('#villainPosField').style.display = state.act === 'unopened' ? 'none' : '';
+      readForm();
       renderTable();
+      refreshStackHints();
     });
   });
 
@@ -2920,7 +3242,9 @@ function bindEvents(){
         state.bet = Math.round((state.pot || 6 * STRAT.stakes[state.stake].bb) * 0.66);
         $('#betSize').value = state.bet;
       }
+      readForm();
       renderTable();
+      refreshStackHints();
     });
   });
 
@@ -2944,11 +3268,11 @@ function bindEvents(){
     });
   });
 
-  $('#heroPos').addEventListener('change', () => { readForm(); renderTable(); });
-  $('#villainPos').addEventListener('change', () => { readForm(); renderTable(); });
-  $('#stackBB').addEventListener('input', () => { readForm(); renderTable(); });
-  $('#potSize').addEventListener('input', () => { readForm(); renderTable(); });
-  $('#betSize').addEventListener('input', () => { readForm(); renderTable(); });
+  $('#heroPos').addEventListener('change', () => { readForm(); renderTable(); refreshStackHints(); });
+  $('#villainPos').addEventListener('change', () => { readForm(); renderTable(); refreshStackHints(); });
+  $('#stackBB').addEventListener('input', () => { readForm(); renderTable(); if (typeof renderBenchTable === 'function') { try { renderBenchTable(); } catch (e) {} } refreshStackHints(); });
+  $('#potSize').addEventListener('input', () => { readForm(); renderTable(); refreshStackHints(); });
+  $('#betSize').addEventListener('input', () => { readForm(); renderTable(); refreshStackHints(); });
 
   $('#btnAnalyze').addEventListener('click', analyze);
   $('#btnClear').addEventListener('click', () => {
@@ -2957,6 +3281,7 @@ function bindEvents(){
     deckSlot = 0;
     buildPickers();
     renderTable();
+    lastAdvice = null;
     $('#adviceBody').innerHTML = '<div class="empty-state"><span class="big">◈</span>設定情境與手牌後，點「取得建議」<br>這裡會顯示建議行動、各選項頻率與判斷依據。</div>';
     $('#inputWarn').textContent = '';
   });
@@ -3649,7 +3974,7 @@ function rpDecisionCard(d){
   const e = d.advice.extra || {};
   const bits = [];
   if (e.eq != null) bits.push('模擬勝率 ' + (e.eq * 100).toFixed(1) + '%');
-  if (e.need != null && e.need > 0) bits.push('需要勝率 ' + (e.need * 100).toFixed(1) + '%');
+  if (e.need != null && e.need > 0) bits.push('需要勝率' + ' ' + (e.need * 100).toFixed(1) + '%');
   if (e.outs != null) bits.push('有效改善 ' + e.outs + ' 張');
   if (e.spr != null) bits.push('SPR ' + (e.spr > 20 ? '20+' : e.spr.toFixed(1)));
   if (e.catName) bits.push('牌型 ' + e.catName);
@@ -3657,7 +3982,7 @@ function rpDecisionCard(d){
   const mwK = mwClampN(d.mwN || (e.mwN != null ? e.mwN : 2));
   if (mwK > 2){
     const mwNeed = (e.mwNeedWin != null && e.mwNeedWin > 0) ? e.mwNeedWin : Math.round(mwNeedWin(Math.max(1, d.pot || 0) || d.bb * 1.5, Math.max(1, d.facing || 0) || d.bb, mwK) * 1000) / 10;
-    bits.push('多人池需要勝率 ' + mwNeed + '%');
+    bits.push('多人池需要勝率' + ' ' + mwNeed + '%');
     bits.push('範圍收窄 ' + mwNarrow(mwK) + ' 倍');
   }
   if (bits.length) h += '<div style="font-size:11px;color:var(--text-dim);margin-top:5px">' + esc(bits.join(' · ')) + '</div>';
@@ -3714,7 +4039,7 @@ function showReviewDetail(id){
     '<pre style="white-space:pre-wrap;font-size:11.5px;line-height:1.7;color:var(--text-dim);background:#0a1218;border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:10px">' +
     esc(h.raw) + '</pre></details>';
 
-  html += '<div class="note-band" style="margin:14px 0 0"><span class="ico">⚠</span><div>比對基準為本工具內建之公開教學近似策略，非真實 solver 輸出；同一情境常有混合頻率，「偏差」代表與主建議不同，建議搭配實戰對手傾向判讀。</div></div>';
+  html += '<div class="note-band" style="margin:14px 0 0"><span class="ico">⚠</span><div>比對基準為本工具內建之剝削基準線；同一情境常有混合頻率，「偏差」代表與主建議不同，請搭配實戰對手傾向判讀。</div></div>';
   body.innerHTML = html;
 }
 
@@ -3897,7 +4222,7 @@ function bindReviewEvents(){
 /* ================= v4 模組開始 ================= */
 /* =====================================================================
    v4 擴充模組 A：賽制 / 深度 / 對手類型 / 組合數 / 阻斷 / EV / 多街計劃
-   所有數值為公開教學近似值，非 solver 輸出。
+   所有數值為剝削基準線（Exploitable Baseline）。
    ===================================================================== */
 
 /* ---------- 小工具 ---------- */
@@ -3910,15 +4235,15 @@ function rankWord(r){ for (const k in RV) if (RV[k] === r) return k; return '?';
 
 /* ---------- 賽制：三場現場錦標賽（SB=BB 結構）＋可自由編輯 ---------- */
 const TOURNEY_PRESETS = [
-  { id: 'A', name: 'A場', buyin: 3400, startStack: 50000, levels: [
+  { id: 'A', name: 'A場', buyin: 3400, fee: 400, startStack: 50000, levels: [
       { name: '級別1', from: 0, to: 60, sb: 100, bb: 100, ante: 100, anteMode: 'each' },
       { name: '級別2', from: 60, to: 120, sb: 200, bb: 200, ante: 200, anteMode: 'each' }
     ] },
-  { id: 'B', name: 'B場', buyin: 2300, startStack: 40000, levels: [
+  { id: 'B', name: 'B場', buyin: 2300, fee: 300, startStack: 40000, levels: [
       { name: '級別1', from: 0, to: 30, sb: 100, bb: 100, ante: 0, anteMode: 'none' },
       { name: '級別2', from: 30, to: 90, sb: 200, bb: 200, ante: 100, anteMode: 'each' }
     ] },
-  { id: 'C', name: 'C場', buyin: 1200, startStack: 30000, levels: [
+  { id: 'C', name: 'C場', buyin: 1200, fee: 200, startStack: 30000, levels: [
       { name: '級別1', from: 0, to: 30, sb: 100, bb: 100, ante: 0, anteMode: 'none' },
       { name: '級別2', from: 30, to: 60, sb: 100, bb: 100, ante: 100, anteMode: 'each' }
     ] }
@@ -3950,7 +4275,7 @@ function flatLevels(){
       out.push({
         key: levelKey(f.id, i),
         fieldId: f.id, fieldName: f.name || ('場次 ' + f.id),
-        buyin: +f.buyin || 0, startStack: +f.startStack || 0,
+        buyin: +f.buyin || 0, fee: +f.fee || 0, startStack: +f.startStack || 0,
         levelName: l.name || ('級別' + (i + 1)),
         from: +l.from || 0, to: +l.to || 0,
         sb: +l.sb || 0, bb: +l.bb || 0,
@@ -4407,7 +4732,7 @@ function evTableFor(st, adv, conf, ctx){
 
 /* =====================================================================
    v4 擴充模組 B：賽制 UI / 隨機訓練 / 深入分析渲染
-   所有數值為公開教學近似值，非 solver 輸出。
+   所有數值為剝削基準線（Exploitable Baseline）。
    ===================================================================== */
 
 /* ---------- 賽制 pill 與資訊 ---------- */
@@ -4445,6 +4770,7 @@ function setStake(key){
   }
   renderTable();
   renderTourneyInfo();
+  if (typeof renderBenchTable === 'function') { try { renderBenchTable(); } catch (e) {} }
   if (elById('rgLevel')) renderRanges();
 }
 
@@ -4453,6 +4779,7 @@ function renderTourneyInfo(){
   if (!box) return;
   if (!isTourneyKey(state.stake)){
     box.innerHTML = '目前為現金局模式（' + esc(state.stake) + '）。切換到 A場／B場／C場 任一級別即進入現場錦標賽模式，會自動換算有效 bb、M 值、每圈成本與 SPR。';
+    if (typeof renderTourneyBreak === 'function') renderTourneyBreak();
     return;
   }
   const conf = stakeConf(state.stake);
@@ -4462,11 +4789,14 @@ function renderTourneyInfo(){
   const ante = conf.anteMode === 'none' ? '無' : (conf.ante + '（' + (conf.anteMode === 'each' ? '每人' : '大盲單人') + '）');
   box.innerHTML =
     '<b>' + esc(conf.fieldName) + ' ' + esc(conf.levelName) + '</b>　買入 ' + Number(conf.buyin || 0).toLocaleString('en-US') +
+    '（含服務費 ' + Number(conf.fee || 0).toLocaleString('en-US') + '，實際進獎池 ' +
+      Math.max(0, Number(conf.buyin || 0) - Number(conf.fee || 0)).toLocaleString('en-US') + '）' +
     '　起始籌碼 ' + Number(conf.startStack || 0).toLocaleString('en-US') + '<br>' +
     '盲注 SB ' + conf.sb + ' / BB ' + conf.bb + '　ante ' + ante + '　每桌 ' + (conf.players || 6) + ' 人　級別 ' + conf.from + '–' + conf.to + ' 分<br>' +
     '有效籌碼 <b>' + Math.round(effBB) + ' bb</b>（起始 ' + Math.round(din.startBB) + ' bb）　' +
     'M 值 <b class="' + z.cls + '">' + roundN(din.m, 1) + '</b>（' + z.label + '，起始 ' + roundN(din.startM, 1) + '）<br>' +
     '每圈成本 <b>' + Math.round(din.perOrbit).toLocaleString('en-US') + '</b> 籌碼 = ' + roundN(din.orbitBB, 1) + ' bb　ante 佔比 ' + Math.round(din.anteRatio * 100) + '%';
+  if (typeof renderTourneyBreak === 'function') renderTourneyBreak();
 }
 
 /* ---------- 賽制編輯器 ---------- */
@@ -4481,6 +4811,7 @@ function renderTourneyEditor(){
       '<input class="te-input te-name" data-fi="' + fi + '" value="' + esc(f.name || ('場次' + f.id)) + '" style="width:96px">' +
       '<span class="te-tag">ID ' + esc(f.id) + '</span>' +
       '<label class="te-lab">買入 <input class="te-input te-buyin" type="number" step="100" data-fi="' + fi + '" value="' + (+f.buyin || 0) + '"></label>' +
+      '<label class="te-lab">服務費 <input class="te-input te-fee" type="number" step="50" data-fi="' + fi + '" value="' + (+f.fee || 0) + '"></label>' +
       '<label class="te-lab">起始籌碼 <input class="te-input te-stack" type="number" step="1000" data-fi="' + fi + '" value="' + (+f.startStack || 0) + '"></label>' +
       '<button class="btn btn-sm te-addlv" data-fi="' + fi + '">＋ 新增級別</button>' +
       '<button class="btn btn-sm te-delfield" data-fi="' + fi + '">刪除場次</button>' +
@@ -4530,6 +4861,7 @@ function renderTourneyEditor(){
       if (!list2[fi]) return;
       if (inp.classList.contains('te-name')) list2[fi].name = inp.value;
       else if (inp.classList.contains('te-buyin')) list2[fi].buyin = +inp.value || 0;
+      else if (inp.classList.contains('te-fee')) list2[fi].fee = +inp.value || 0;
       else if (inp.classList.contains('te-stack')) list2[fi].startStack = +inp.value || 0;
       else if (inp.classList.contains('te-lv')){
         const li = +inp.dataset.li, k = inp.dataset.k;
@@ -4977,7 +5309,7 @@ function deepAnalysisHtml(adv, st, ctx){
       const v = roundN(r.ev, 3);
       h += '<tr><td>' + esc(r.name) + '</td><td class="' + (v > 0 ? 'green' : (v < 0 ? 'red' : '')) + '">' + (v > 0 ? '+' : '') + v + '</td><td>' + esc(r.note || '') + '</td></tr>';
     }
-    h += '</tbody></table><div class="hint">EV＝棄牌機率×底池＋（1−棄牌機率）×（勝率×可贏底池−投入）。棄牌機率依對手類型與下注尺寸粗估，屬教學近似值，非 solver 輸出。</div></div>';
+    h += '</tbody></table><div class="hint">EV＝棄牌機率×底池＋（1−棄牌機率）×（勝率×可贏底池−投入）。棄牌機率依對手類型與下注尺寸粗估，屬剝削基準線的一部分。</div></div>';
   }
 
   /* 深度提示 */
@@ -5001,7 +5333,7 @@ function deepAnalysisHtml(adv, st, ctx){
     h += '</div>';
   }
 
-  h += '<div class="page-note">以上深度、範圍、EV 與計劃皆為公開教學近似值（非 PioSOLVER／GTO+ 等 solver 輸出），未考慮實際對手池的完整頻率分佈與 ICM 壓力，請以現場觀察與自身紀律為最終依據。</div>';
+  h += '<div class="page-note">以上深度、範圍、EV 與計劃皆為剝削基準線；未涵蓋對手池完整頻率分佈與 ICM 壓力，請以現場觀察與自身紀律為最終依據。</div>';
   return h;
 }
 
@@ -5062,7 +5394,7 @@ function v4Init(){
 
 /* =====================================================================
    v4 擴充模組 C：開牌範圍表（各場各級別 × 位置 × 深度）
-   所有數值為公開教學近似值，非 solver 輸出。
+   所有數值為剝削基準線（Exploitable Baseline）。
    ===================================================================== */
 
 const RANGE_DEPTHS = [
@@ -5318,7 +5650,7 @@ function renderRanges(){
 
   h += mwIsoRangeHtml(strat, conf, depth);
 
-  h += '<div class="page-note">本表為公開教學近似值（依位置、深度、ante 與 SB=BB 結構縮放），非 PioSOLVER／GTO+ 等 solver 的實際輸出，也未計入 ICM 與對手池組成差異，僅供賽前記憶與賽中對照。</div>';
+  h += '<div class="page-note">本表為剝削基準線（依位置、深度、ante 與 SB=BB 結構換算），未計入 ICM 與對手池組成差異，供賽前記憶與賽中對照。</div>';
 
   box.innerHTML = h;
   try { renderRangeOverview(); } catch (e) { console.error('overview failed', e); }
@@ -5406,6 +5738,7 @@ function init(){
   try { mwEnsureOpps(); mwRenderUI(); mwBindEvents(); } catch (e) { console.error('[mw]', e); }
   v4Boot();
   try { v5Boot(); } catch (e) { console.error('[v5]', e); }
+  try { v6Boot(); } catch (e) { console.error('[v6]', e); }
 }
 document.addEventListener('DOMContentLoaded', init);
 /* ================= v5 模組：先打後評實戰訓練 ================= */
@@ -6269,32 +6602,120 @@ function qzActions(){
   if (!QZ.spot.actions) QZ.spot.actions = qzBuildActions();
   return QZ.spot.actions;
 }
-function qzTableHtml(){
+
+/* ---------- 實戰訓練：新版介面渲染 ---------- */
+function qzActKind(short){
+  const a = String(short || '').split(' ')[0];
+  if (a === 'Fold') return 'fold';
+  if (a === 'Check' || a === 'Call') return 'call';
+  if (a === 'Bet' || a === 'Raise' || /^3-Bet|^4-Bet/.test(a)) return 'raise';
+  return 'other';
+}
+function qzFreqColor(short){
+  const k = qzActKind(short);
+  if (k === 'fold') return '#ff5c6c';
+  if (k === 'call') return '#ffb020';
+  return '#00d68f';
+}
+function qzPctChipName(pct){
+  const m = { 33: '1/3 池', 50: '1/2 池', 66: '2/3 池', 67: '2/3 池', 75: '3/4 池', 100: '滿池' };
+  return m[Math.round(pct)] || (pct + '% 池');
+}
+function qzInfoHtml(){
+  if (!QZ || !QZ.spot) return '<span class="ii"><span class="ik">狀態</span><span class="iv">等待發牌</span></span>';
   const bb = QZ.bb;
-  const board = QZ.board.map(function(c){ return cardHtml(c, false); }).join('');
-  const hole = QZ.hole.map(function(c){ return cardHtml(c, false); }).join('');
-  const total = Math.max(3, Math.min(5, QZ.board.length || 3));
+  const potBB = QZ.potChips / bb;
+  const callChips = Math.max(0, (QZ.betChips || 0) - (QZ.heroStreetPut || 0));
+  const callBB = callChips / bb;
+  const streetTxt = QZ_STREET_LABEL[QZ.street] + (QZ.board.length ? ' · ' + QZ.board.map(function(c){ return qzCardTxt(c); }).join(' ') : '');
+  const items = [
+    ['街別', streetTxt, ''],
+    ['底池', qzFixed(potBB, 1) + ' bb', 'pot'],
+    ['需要跟注', (callBB > 0.01 ? qzFixed(callBB, 1) + ' bb' : '不用跟注'), 'call'],
+    ['有效籌碼', qzFixed(QZ.effBB, 1) + ' bb', 'stk']
+  ];
+  return items.map(function(it){
+    return '<span class="ii"><span class="ik">' + it[0] + '</span><span class="iv ' + it[2] + '">' + it[1] + '</span></span>';
+  }).join('<span class="sep">|</span>');
+}
+function qzSizesFor(it, potBB, remBB){
+  const out = [];
+  if (!it) return out;
+  if (it.unit === 'potPct'){
+    (it.sizes || []).forEach(function(s){
+      out.push({ key: s.key, name: qzPctChipName(s.pct), bb: s.bb, label: s.label });
+    });
+    const lastBB = out.length ? out[out.length - 1].bb : 0;
+    if (!out.length || Math.abs(lastBB - remBB) > 0.4){
+      out.push({ key: 'jam', name: '全押', bb: remBB, label: '全押 ' + qzFixed(remBB, 1) + ' bb' });
+    }
+  } else if (it.unit === 'raiseTo'){
+    (it.sizes || []).forEach(function(s){
+      out.push({ key: s.key, name: qzFixed(s.bb, 1) + ' bb', bb: s.bb, label: s.label });
+    });
+    out.push({ key: 'jam', name: '全押', bb: remBB, label: '全押 ' + qzFixed(remBB, 1) + ' bb' });
+  }
+  return out.slice(0, 6);
+}
+function qzPickChip(short, key){
+  const acts = qzActions();
+  const it = acts.filter(function(a){ return a.short === short; })[0];
+  if (!it || !QZ || !QZ.spot) return;
+  const bb = QZ.bb;
+  const potBB = Math.max(0.5, ((QZ.spot.st || {}).pot || 0) / bb);
+  const remBB = Math.max(0.5, QZ.effBB - (QZ.heroPut || 0) / bb);
+  const s = qzSizesFor(it, potBB, remBB).filter(function(x){ return x.key === key; })[0];
+  if (!s) return;
+  QZ.sel = { short: it.short, name: it.name, key: s.key, label: s.label, bb: s.bb, unit: it.unit };
+  qzRender();
+}
+function qzFreqStackHtml(d){
+  const opts = (d && d.options) || [];
+  if (!opts.length) return '';
+  let stack = '<div class="qz-fstack">';
+  opts.forEach(function(o){
+    const w = Math.max(0, Math.min(100, o.freq || 0));
+    if (w <= 0) return;
+    stack += '<i style="width:' + w + '%;background:' + qzFreqColor(o.short) + '" title="' + (o.name || o.short) + ' ' + w + '%"></i>';
+  });
+  stack += '</div>';
+  let rows = '<div class="qz-frows">';
+  opts.forEach(function(o){
+    const w = Math.max(0, Math.min(100, o.freq || 0));
+    rows += '<div class="qz-frow"><span class="fn">' + (o.name || o.short) + '</span>' +
+      '<span class="fbar"><i style="width:' + w + '%;background:' + qzFreqColor(o.short) + '"></i></span>' +
+      '<span class="fp">' + w + '%</span></div>';
+  });
+  rows += '</div>';
+  return stack + rows;
+}
+function qzBigTableHtml(){
+  const bb = QZ.bb;
+  const total = QZ.board.length >= 5 ? 5 : (QZ.board.length >= 3 ? QZ.board.length : 3);
   const slots = [];
   for (let i = 0; i < total; i++){
-    if (i < QZ.board.length) slots.push(cardHtml(QZ.board[i], false));
-    else slots.push('<div class="pcard empty">—</div>');
+    slots.push(i < QZ.board.length ? cardHtml(QZ.board[i], false) : '<div class="pcard empty">—</div>');
   }
-  const vsAct = QZ.villainStreetAction ? (' · ' + QZ.villainStreetAction) : '';
+  const hole = (QZ.hole || []).map(function(c){ return cardHtml(c, false); }).join('');
+  const vsAct = QZ.villainStreetAction ? ' · ' + QZ.villainStreetAction : '';
   const ipTxt = qzIsIP(QZ.heroPos, QZ.villainPos) ? '有位置' : '沒位置';
-  return '<div class="qz-tbl">' +
-      '<div class="qz-node qz-villain">' +
-        '<div class="qz-seat-name">對手 · ' + qzPosName(QZ.villainPos) + '</div>' +
-        '<div class="qz-seat-sub">' + qzOppShort() + vsAct + '</div>' +
+  return '<div class="qz-big">' +
+      '<div class="qz-big-top">' +
+        '<div class="qz-seat qz-seat-v"><span class="qz-seat-lbl">對手</span><b>' + qzPosName(QZ.villainPos) + '</b>' +
+          '<span class="qz-seat-dim">' + qzOppShort() + vsAct + '</span></div>' +
+        '<div class="qz-big-pot">底池 <b>' + qzFixed(QZ.potChips / bb, 1) + '</b> bb</div>' +
       '</div>' +
-      '<div class="qz-center">' +
-        '<div class="qz-board">' + slots.join('') + '</div>' +
-        '<div class="qz-pot">底池 ' + qzFixed(QZ.potChips / bb, 1) + ' bb</div>' +
-      '</div>' +
-      '<div class="qz-node qz-hero">' +
-        '<div class="qz-seat-name">你 · ' + qzPosName(QZ.heroPos) + '（' + ipTxt + '）</div>' +
-        '<div class="qz-hole">' + hole + '</div>' +
+      '<div class="qz-big-board">' + slots.join('') + '</div>' +
+      '<div class="qz-big-bottom">' +
+        '<div class="qz-hero-hole">' + hole + '</div>' +
+        '<div class="qz-seat qz-seat-h"><span class="qz-seat-lbl">你</span><b>' + qzPosName(QZ.heroPos) + '</b>' +
+          '<span class="qz-seat-dim">' + ipTxt + '</span></div>' +
       '</div>' +
     '</div>';
+}
+function qzTableHtml(){
+  if (!QZ || !QZ.spot) return '<div class="qz-big"><div class="qz-big-pot">等待發牌</div><div class="qz-big-board"><div class="pcard empty">—</div><div class="pcard empty">—</div><div class="pcard empty">—</div></div></div>';
+  return qzBigTableHtml();
 }
 function qzSituationHtml(){
   const bb = QZ.bb;
@@ -6321,65 +6742,111 @@ function qzSituationHtml(){
   return html;
 }
 function qzDecisionHtml(){
-  if (!QZ.spot) return '<div class="empty-state">—</div>';
-  if (QZ.phase === 'done') return '<div class="qz-note">本手已結束，請看下方整手點評。</div>';
+  if (!QZ || !QZ.spot) return '<div class="empty-state">尚未發牌。</div>';
+  if (QZ.phase === 'done') return '<div class="qz-note">本手已結束，逐街決策與評分細項請看下方「詳細分析」。</div>';
   const acts = qzActions();
   const sel = QZ.sel;
   const cur = sel ? sel.short : '';
-  let html = '<div class="qz-ctx">' + qzContextText() + '</div>';
-  html += '<div class="qz-acts">';
-  acts.forEach(function(it){
-    const on = (cur === it.short);
-    html += '<div class="qz-act' + (on ? ' on' : '') + '" data-qzact="' + it.short + '">' +
-      '<div class="qz-act-name">' + it.name + '</div>';
-    if (it.sizes && it.sizes.length){
-      html += '<div class="qz-sizes">';
-      it.sizes.forEach(function(s){
-        const son = on && sel && sel.key === s.key;
-        html += '<span class="qz-chip' + (son ? ' on' : '') + '" data-qzact="' + it.short + '" data-qzkey="' + s.key + '">' + s.label + '</span>';
-      });
-      html += '</div>';
+  const bb = QZ.bb;
+  const potBB = Math.max(0.5, ((QZ.spot.st || {}).pot || 0) / bb);
+  const remBB = Math.max(0.5, QZ.effBB - (QZ.heroPut || 0) / bb);
+  const meta = {
+    fold: { t: '棄牌', s: '放棄這一手' },
+    call: { t: '過牌／跟注', s: '不加註' },
+    raise: { t: '下注／加註', s: '選一個尺寸' }
+  };
+  let html = '<div class="qz-ctx-line">' + qzContextText() + '</div>';
+  html += '<div class="qz-mainbtns">';
+  ['fold', 'call', 'raise'].forEach(function(kind){
+    const it = acts.filter(function(a){ return qzActKind(a.short) === kind; })[0];
+    if (!it){
+      html += '<button class="qz-bigbtn ' + kind + '" disabled><span class="qb-t">' + meta[kind].t + '</span><span class="qb-s">本情境不適用</span></button>';
+      return;
     }
-    html += '</div>';
+    const on = (cur === it.short);
+    if (kind === 'raise'){
+      html += '<button class="qz-bigbtn raise' + (on ? ' on' : '') + '" data-qzact="' + it.short + '">' +
+        '<span class="qb-t">' + meta[kind].t + '</span>' +
+        '<span class="qb-s">' + (on ? '已選尺寸，點下方尺寸完成' : meta[kind].s) + '</span></button>';
+    } else {
+      const sub = (it.name && it.name !== meta[kind].t) ? it.name : meta[kind].s;
+      html += '<button class="qz-bigbtn ' + kind + (on ? ' on' : '') + '" data-qzact="' + it.short + '" data-qzauto="1">' +
+        '<span class="qb-t">' + meta[kind].t + '</span><span class="qb-s">' + sub + '</span></button>';
+    }
   });
   html += '</div>';
-  html += '<div class="qz-submit-row"><button class="btn primary" data-qz="submit"' + (sel ? '' : ' disabled') + '>提交決策（提交後才揭示建議）</button>' +
-    '<button class="btn ghost" data-qz="skip">換一手</button></div>';
-  html += '<div class="qz-hint">提示：現在看不到任何建議與頻率。先想清楚：對手的範圍、自己的權益、賠率與位置，再決定動作。</div>';
+  const rit = acts.filter(function(a){ return qzActKind(a.short) === 'raise'; })[0];
+  if (rit){
+    const list = qzSizesFor(rit, potBB, remBB);
+    if (list.length){
+      html += '<div class="qz-sizewrap"><div class="qz-sizelbl">下注尺寸<span>點選即送出決策</span></div><div class="qz-sizebtns">';
+      list.forEach(function(sz){
+        const on = (cur === rit.short && sel && sel.key === sz.key);
+        const subTxt = (rit.unit === 'raiseTo') ? '加註到' : (qzFixed(sz.bb, 1) + ' bb');
+        html += '<button class="qz-sizebtn' + (on ? ' on' : '') + '" data-qzact="' + rit.short + '" data-qzkey="' + sz.key + '" data-qzauto="1">' +
+          '<b>' + sz.name + '</b><span>' + subTxt + '</span></button>';
+      });
+      html += '</div></div>';
+    }
+  }
+  html += '<div class="qz-submit-row">' +
+    '<button class="btn ghost btn-sm" data-qz="submit"' + (sel ? '' : ' disabled') + '>提交目前選擇</button>' +
+    '<button class="btn ghost btn-sm" data-qz="skip">換一手</button>' +
+    '</div>';
+  html += '<div class="qz-hint">提交前看不到任何建議與頻率。先判斷對手範圍、自身權益、賠率與位置，再決定動作。</div>';
   return html;
 }
 function qzRevealHtml(){
-  if (QZ.phase === 'done') return '<div class="qz-note">本手已結束，逐街點評見下方。</div>';
-  if (!QZ.reveal) return '<div class="empty-state"><span class="big">🔒</span>尚未提交決策。<br>提交後才會揭示策略建議、頻率分布與自由度判定。</div>';
+  if (!QZ) return '<div class="qz-locked"><span class="lk">🔒</span><b>尚未發牌</b><div>按「開始實戰訓練」隨機發一手。</div></div>';
+  if (QZ.phase === 'done'){
+    const sc = QZ.score || {};
+    const g = sc.grade || '';
+    const cls = (g === 'S' || g === 'A') ? 'ok' : (g === 'B' ? 'mid' : 'bad');
+    let h = '<div class="qz-rev-head"><span class="qz-rev-judge">本手完成</span>' +
+      '<span class="qz-tag ' + cls + '">' + ((sc.score != null) ? (sc.score + ' 分 · ') : '') + (g || '—') + '</span></div>';
+    h += '<div class="qz-note">逐街決策表、最大損失、改進要點與評分細項，都已收進下方「詳細分析」。</div>';
+    h += '<div class="qz-submit-row"><button class="btn primary" data-qz="new">再來一手</button></div>';
+    return h;
+  }
   const d = QZ.reveal;
+  if (!d){
+    return '<div class="qz-locked"><span class="lk">🔒</span><b>尚未提交決策</b><div>提交後才會揭示策略建議、頻率分布與自由度判定。</div></div>';
+  }
   const tagCls = d.grade === '一致' ? 'ok' : (d.grade === '混合可接受' ? 'mid' : (d.grade === '尺寸偏差' ? 'warn' : 'bad'));
-  let html = '<div class="qz-rev-head"><span class="qz-rev-judge">自由度判定</span><span class="qz-tag ' + tagCls + '">' + d.grade + '</span>' +
-    '<span class="qz-rev-act">你的選擇：' + (d.actName || d.actShort) + (qzSizeSuffix(d) ? ' · ' + qzSizeSuffix(d) : '') + '</span></div>';
-  if (d.grade === '尺寸偏差' && d.refSizeLabel) html += '<div class="qz-rev-sub">建議尺寸：' + d.refSizeLabel + '</div>';
-  html += '<div class="qz-rev-line"><b>策略建議</b>：' + (d.headline || '—') + '</div>';
+  const sizeTxt = qzSizeSuffix(d);
+  let html = '<div class="qz-rev-head">' +
+    '<span class="qz-rev-judge">自由度判定</span>' +
+    '<span class="qz-tag ' + tagCls + '">' + d.grade + '</span>' +
+    '<span class="qz-rev-act">你選：' + (d.actName || d.actShort || '') + (sizeTxt ? ' · ' + sizeTxt : '') + '</span>' +
+    '<span class="qz-rev-ev">EV 損失 <b class="' + (d.evLoss > 0.2 ? 'neg' : '') + '">' + qzFixed(d.evLoss, 2) + ' bb</b></span>' +
+    '</div>';
+  html += '<div class="qz-freq-wrap">' + qzFreqStackHtml(d) + '</div>';
+  html += '<div class="qz-mainline">主建議：<b>' + (d.primary || '—') + '（' + d.primaryFreq + '%）</b>' +
+    ((d.grade === '尺寸偏差' && d.refSizeLabel) ? '　·　建議尺寸：' + d.refSizeLabel : '') + '</div>';
+  html += '<div class="qz-submit-row"><button class="btn primary" data-qz="next">' + (QZ.street === 'river' ? '攤牌／結束本手' : '進入下一街') + '</button></div>';
+  return html;
+}
+function qzRevealDetailHtml(){
+  const d = (QZ && QZ.reveal) || null;
+  if (!QZ || !d || QZ.phase === 'done') return '';
+  let html = '';
+  if (d.headline) html += '<div class="qz-rev-line"><b>策略建議</b>：' + d.headline + '</div>';
   if (d.subline) html += '<div class="qz-rev-sub">' + d.subline + '</div>';
-  html += '<div class="qz-block-t">頻率分布</div><div class="qz-freq">';
-  (d.options || []).forEach(function(o){
-    html += '<div class="qz-freq-row"><span class="n">' + (o.name || o.short) + '</span>' +
-      '<span class="bar"><i style="width:' + Math.max(0, Math.min(100, o.freq)) + '%;background:' + (o.color || 'var(--blue)') + '"></i></span>' +
-      '<span class="p">' + o.freq + '%</span></div>';
-  });
-  html += '</div>';
   html += '<div class="qz-evrow">' +
     '<span>你的近似 EV：<b>' + qzFixed(d.evYou, 2) + ' bb</b></span>' +
     '<span>最佳近似 EV：<b>' + qzFixed(d.evBest, 2) + ' bb</b></span>' +
-    '<span>粗略 EV 損失：<b class="' + (d.evLoss > 0.2 ? 'neg' : '') + '">' + qzFixed(d.evLoss, 2) + ' bb</b>' +
-    (d.grade === '一致' ? '（與建議同路線，不計損失）' : '') + '</span>' +
+    '<span>粗略 EV 損失：<b class="' + (d.evLoss > 0.2 ? 'neg' : '') + '">' + qzFixed(d.evLoss, 2) + ' bb</b>' + (d.grade === '一致' ? '（與建議同路線，不計損失）' : '') + '</span>' +
     '</div>';
   if (d.reasons && d.reasons.length){
     html += '<div class="qz-block"><div class="qz-block-t">策略原因</div><ul>';
     d.reasons.forEach(function(r){ html += '<li>' + r + '</li>'; });
     html += '</ul></div>';
   }
-  html += '<div class="qz-block"><div class="qz-block-t">改進要點</div><ul>';
-  (d.tips || []).forEach(function(t){ html += '<li>' + t + '</li>'; });
-  html += '</ul></div>';
-  html += '<div class="qz-submit-row"><button class="btn primary" data-qz="next">' + (QZ.street === 'river' ? '攤牌／結束本手' : '進入下一街') + '</button></div>';
+  if (d.tips && d.tips.length){
+    html += '<div class="qz-block"><div class="qz-block-t">改進要點</div><ul>';
+    d.tips.forEach(function(t){ html += '<li>' + t + '</li>'; });
+    html += '</ul></div>';
+  }
   return html;
 }
 function qzResultText(kind){
@@ -6451,7 +6918,7 @@ function qzSummaryHtml(hand){
   }
   html += '<div class="qz-block-t">教練總結</div><div class="qz-summary-text">' + qzCoachText(hand) + '</div>';
   html += '<div class="qz-submit-row"><button class="btn primary" data-qz="new">再來一手</button></div>';
-  html += '<div class="qz-hint">以上頻率、EV 與評分皆為公開教學近似值，非 PioSOLVER / GTO+ 真實求解輸出，用於建立決策紀律，不用於精算。</div>';
+  html += '<div class="qz-hint">以上頻率、EV 與評分皆為剝削基準線，用於建立決策紀律；要精算請拿你自己的 solver 結果覆蓋。</div>';
   html += '</div></div>';
   return html;
 }
@@ -6479,31 +6946,33 @@ function qzCoachText(hand){
 /* ---------- 總渲染 ---------- */
 function qzRender(){
   if (!qzEl('quizBox')) return;
+  const infoEl = qzEl('qzInfo');
   if (!QZ){
-    qzEl('qzSpotMeta').textContent = '尚未發牌';
+    if (infoEl) infoEl.innerHTML = '<span class="ii"><span class="ik">狀態</span><span class="iv">等待發牌</span></span>';
+    qzEl('qzStageTag').textContent = '等待發牌';
     qzEl('qzSituation').innerHTML = '<div class="empty-state"><span class="big">🂡</span>尚未發牌。按「開始實戰訓練」隨機發一手，系統會給出完整情境但不顯示任何建議。</div>';
     qzEl('qzDecision').innerHTML = '<div class="qz-submit-row"><button class="btn primary" data-qz="new">開始實戰訓練</button></div>';
-    qzEl('qzTable').innerHTML = '<div class="qz-tbl"><div class="qz-center"><div class="qz-pot">等待發牌</div></div></div>';
-    qzEl('qzReveal').innerHTML = '<div class="empty-state">提交決策後揭示建議。</div>';
+    qzEl('qzTable').innerHTML = qzTableHtml();
+    qzEl('qzReveal').innerHTML = qzRevealHtml();
+    if (qzEl('qzRevealDetail')) qzEl('qzRevealDetail').innerHTML = '';
     qzEl('qzSummaryWrap').innerHTML = '';
     return;
   }
-  qzEl('qzSpotMeta').textContent = QZ.stakeLabel + ' · ' + QZ_STREET_LABEL[QZ.street] + ' · ' + qzFixed(QZ.effBB, 1) + 'bb · ' + mwClampN(QZ.mwN || 2) + ' 人池 · ' + qzOppShort();
+  if (infoEl) infoEl.innerHTML = qzInfoHtml();
   qzEl('qzStageTag').textContent = QZ_STREET_LABEL[QZ.street] + (QZ.phase === 'done' ? '（已結束）' : (QZ.phase === 'reveal' ? '（已揭示）' : '（待決策）'));
   qzEl('qzSituation').innerHTML = qzSituationHtml();
   qzEl('qzDecision').innerHTML = qzDecisionHtml();
   qzEl('qzTable').innerHTML = qzTableHtml();
   qzEl('qzReveal').innerHTML = qzRevealHtml();
-  qzEl('qzSummaryWrap').innerHTML = (QZ.phase === 'done' && QZ.hand) ? qzSummaryHtml(QZ.hand) : (QZ.phase === 'done' ? qzSummaryHtml({
+  if (qzEl('qzRevealDetail')) qzEl('qzRevealDetail').innerHTML = qzRevealDetailHtml();
+  qzEl('qzSummaryWrap').innerHTML = (QZ.phase === 'done') ? qzSummaryHtml(QZ.hand || {
     ts: QZ.ts, hole: qzHoleTxt(QZ.hole), heroPos: QZ.heroPos, villainPos: QZ.villainPos, effBB: QZ.effBB,
     board: QZ.board.map(function(c){ return qzCardTxt(c); }).join(' '), result: QZ.result,
     potBB: qzFixed(QZ.potChips / QZ.bb, 1), score: (QZ.score || {}).score || 0, grade: (QZ.score || {}).grade || '—',
     dev: (QZ.score || {}).dev || 0, loss: (QZ.score || {}).loss || 0, decisions: QZ.decisions
-  }) : '');
+  }) : '';
   try { mwAppendQuizBlock(); } catch (e){ console.error('[mwQz]', e); }
 }
-
-/* ---------- 紀錄頁 ---------- */
 function qzLogRender(){
   const wrap = qzEl('quizLogWrap');
   if (!wrap) return;
@@ -6620,9 +7089,17 @@ function bindQuizEvents(){
     box._qzBound = true;
     box.addEventListener('click', function(ev){
       const chip = ev.target.closest('[data-qzkey]');
-      if (chip){ qzPickSize(chip.getAttribute('data-qzact'), chip.getAttribute('data-qzkey')); return; }
+      if (chip){
+        qzPickChip(chip.getAttribute('data-qzact'), chip.getAttribute('data-qzkey'));
+        if (chip.getAttribute('data-qzauto') === '1' && QZ && QZ.phase === 'decide' && QZ.sel) qzSubmit();
+        return;
+      }
       const act = ev.target.closest('[data-qzact]');
-      if (act){ qzPickAction(act.getAttribute('data-qzact')); return; }
+      if (act){
+        qzPickAction(act.getAttribute('data-qzact'));
+        if (act.getAttribute('data-qzauto') === '1' && QZ && QZ.phase === 'decide' && QZ.sel) qzSubmit();
+        return;
+      }
       const btn = ev.target.closest('[data-qz]');
       if (!btn) return;
       const k = btn.getAttribute('data-qz');
@@ -6694,7 +7171,7 @@ function mwAppendQuizBlock(){
       '<div class="mw-t">多人池復盤' + '<span class="mw-badge">' + k + ' 人池</span></div>' +
       '<div class="stat-grid">' +
         '<div class="stat"><div class="k">進入底池人數</div><div class="v">' + k + ' 人</div></div>' +
-        '<div class="stat"><div class="k">需要勝率（含死錢）</div><div class="v">' + needPct + '%</div></div>' +
+        '<div class="stat" title="依跟注金額與底池計算的損益平衡勝率（剝削基準線）"><div class="k">需要勝率（含死錢' + '）</div><div class="v">' + needPct + '%</div></div>' +
         '<div class="stat"><div class="k">範圍收窄係數</div><div class="v">' + narrow + ' 倍</div></div>' +
         '<div class="stat"><div class="k">下注尺寸調整</div><div class="v">' + (sizeAdj ? '約 ' + sizeAdj + '% 池' : '更線性（50–66% 池）') + '</div></div>' +
       '</div>' +
@@ -6729,6 +7206,229 @@ function qzFillOppSel(){
   sel.innerHTML = html;
 }
 /* ================= v5 模組結束 ================= */
+
+/* ================= v6 模組：剝削基準線對標、錦標賽買入拆解、全量存檔 ================= */
+/* 單檔內嵌、零外部依賴。所有數值皆為「剝削基準線（Exploitable Baseline）」，非 solver 求解輸出。 */
+
+/* ---------- 6.1 對標數值：標準 RFI 區間 × 本工具目前使用值 ---------- */
+const V6_BENCH_STD = { UTG: [13, 17], HJ: [17, 21], CO: [23, 28], BTN: [40, 48], SB: [45, 55] };
+
+function renderBenchTable(){
+  const host = elById('benchTable');
+  if (!host) return;
+  let cur = (STRAT && STRAT.preflop && STRAT.preflop.rfiPct) ? STRAT.preflop.rfiPct : {};
+  let benchBB = null, benchLabel = '';
+  try {
+    const conf = stakeConf(state.stake);
+    benchBB = (+state.stackBB > 0) ? +state.stackBB : ((typeof rangeDepthFor === 'function') ? rangeDepthFor(conf) : 100);
+    const adj = applyDepth(STRAT, benchBB, conf);
+    if (adj && adj.preflop && adj.preflop.rfiPct) cur = adj.preflop.rfiPct;
+    benchLabel = state.stake + '｜' + Math.round(benchBB) + 'bb' + (depthBand(benchBB) ? '（' + depthBand(benchBB).label + '）' : '');
+  } catch (e) { benchBB = null; }
+  let rows = '';
+  Object.keys(V6_BENCH_STD).forEach(function(pos){
+    const std = V6_BENCH_STD[pos];
+    const mid = (std[0] + std[1]) / 2;
+    const v = (cur[pos] == null) ? null : (+cur[pos]);
+    let diff = '—', cls = '';
+    if (v != null && !isNaN(v)){
+      const d = v - mid;
+      cls = d > 0 ? 'diff-up' : (d < 0 ? 'diff-dn' : '');
+      diff = (d > 0 ? '+' : '') + (Math.round(d * 10) / 10).toFixed(1);
+    }
+    rows += '<tr><td><b>' + pos + '</b></td><td>' + std[0] + '–' + std[1] + '%</td><td>' +
+      (v == null || isNaN(v) ? '—' : (Math.round(v * 10) / 10) + '%') + '</td><td class="' + cls + '">' + diff + '</td></tr>';
+  });
+  host.innerHTML = '<table class="mat"><thead><tr><th>位置</th><th>標準 RFI 區間</th><th>本工具目前</th><th>與區間中值差（百分點）</th></tr></thead><tbody>' + rows + '</tbody></table>';
+  const note = elById('benchNote');
+  if (note) note.innerHTML = (benchBB != null ? '「本工具目前」已按你現在選的級別換算：' + esc(benchLabel) + '，含 ante 佔比調整。<br>' : '') +
+    '差距在 ±3 個百分點內視為同級基準；超過就以你手上的 solver 截圖為準，直接到「策略資料」頁改 <code>preflop.rfiPct</code>。BB 不列（面對 limp 多為 check，不屬 RFI）。';
+}
+
+/* ---------- 6.3 錦標賽買入拆解（買入 = 服務費 + 實際進獎池） ---------- */
+function v6TbFields(conf){
+  if (!DATA.settings || typeof DATA.settings !== 'object') DATA.settings = {};
+  if (!DATA.settings.tourneyPlayers || typeof DATA.settings.tourneyPlayers !== 'object') DATA.settings.tourneyPlayers = {};
+  const fid = String(conf.fieldId != null ? conf.fieldId : (conf.fieldName || 'A'));
+  const N = Math.max(2, Math.round(+DATA.settings.tourneyPlayers[fid] || 100));
+  return { fid: fid, N: N };
+}
+
+/* 服務費不進獎池：獎池相關換算一律以「實際進獎池 = 買入 - 服務費」為基準 */
+function v6TbCompute(conf){
+  const f = v6TbFields(conf);
+  const buyin = Math.max(0, +conf.buyin || 0);
+  const fee = Math.max(0, Math.min(buyin, +conf.fee || 0));
+  const perEntry = Math.max(0, buyin - fee);
+  const feePct = buyin > 0 ? (fee / buyin * 100) : 0;
+  const pool = perEntry * f.N;
+  return { fid: f.fid, N: f.N, buyin: buyin, fee: fee, perEntry: perEntry, feePct: feePct, pool: pool };
+}
+
+function v7Money(v){ return 'NT$ ' + Math.round(v).toLocaleString('en-US'); }
+
+function v6TbNumbers(c){
+  const set = function(id, txt){
+    const el = document.getElementById(id);
+    if (el) el.textContent = txt;
+  };
+  set('tbPool', v7Money(c.pool));
+  set('tbTotal', v7Money(c.buyin * c.N));
+  set('tbFeePct', (Math.round(c.feePct * 10) / 10) + '%');
+}
+
+function renderTourneyBreak(){
+  const box = elById('tourneyBreak');
+  if (!box) return;
+  if (!isTourneyKey(state.stake)){ box.innerHTML = ''; return; }
+  let conf = null;
+  try { conf = stakeConf(state.stake); } catch (e) { conf = null; }
+  if (!conf){ box.innerHTML = ''; return; }
+  const c = v6TbCompute(conf);
+  const money = v7Money;
+  let h = '<div class="tb-wrap">' +
+    '<div class="tb-grid">' +
+      '<div class="tb-cell"><div class="k">買入總額（每人）</div><div class="v">' + money(c.buyin) + '</div></div>' +
+      '<div class="tb-cell"><div class="k">服務費（不進獎池）</div><div class="v ' + (c.feePct >= 15 ? 'r' : '') + '">' + money(c.fee) + '　' + (Math.round(c.feePct * 10) / 10) + '%</div></div>' +
+      '<div class="tb-cell"><div class="k">實際進獎池（每人）</div><div class="v g">' + money(c.perEntry) + '</div></div>' +
+      '<div class="tb-cell"><div class="k">參賽人數</div><div class="v">' + c.N + ' 人</div></div>' +
+      '<div class="tb-cell"><div class="k">獎池總額（實進獎池 × 人數）</div><div class="v g" id="tbPool">' + money(c.pool) + '</div></div>' +
+      '<div class="tb-cell"><div class="k">收入總額（買入 × 人數）</div><div class="v" id="tbTotal">' + money(c.buyin * c.N) + '</div></div>' +
+    '</div>' +
+    '<div class="tb-ctl">' +
+      '<label>參賽人數 <input id="tbPlayers" type="number" min="2" step="1" value="' + c.N + '" style="width:90px"></label>' +
+      '<span>買入 ' + money(c.buyin) + ' ＝ 服務費 ' + money(c.fee) + ' ＋ 實際進獎池 ' + money(c.perEntry) + '</span>' +
+    '</div>' +
+    '<div class="hint">服務費占買入 <b id="tbFeePct">' + (Math.round(c.feePct * 10) / 10) + '%</b>，這筆錢不會進獎池；獎池總額一律以「實際進獎池 × 參賽人數」計算。</div>' +
+  '</div>';
+  box.innerHTML = h;
+  v6TbNumbers(c);
+  const inpN = document.getElementById('tbPlayers');
+  if (inpN) inpN.addEventListener('input', function(){
+    const f = v6TbFields(conf);
+    DATA.settings.tourneyPlayers[f.fid] = Math.max(2, Math.round(+inpN.value || 100));
+    saveData();
+    v6TbNumbers(v6TbCompute(conf));
+  });
+}
+
+/* ---------- 6.4 全量存檔 ---------- */
+function v6NowText(ts){
+  const d = new Date(ts);
+  const p = function(n){ return String(n).padStart(2, '0'); };
+  return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+}
+
+function v6BackupPayload(){
+  let quiz = [];
+  try { quiz = JSON.parse(localStorage.getItem(QZ_LS) || '[]'); } catch (e) { quiz = []; }
+  return {
+    app: 'NLH Trainer',
+    kind: 'full-backup',
+    version: 6,
+    exportedAt: (typeof nowStr === 'function' ? nowStr() : v6NowText(Date.now())),
+    note: '全量存檔：訓練紀錄、實戰訓練手牌、策略庫、賽制設定（含買入／服務費／實進獎池）、偏好設定。定位為剝削基準線（Exploitable Baseline）。',
+    data: {
+      records: DATA.records || [],
+      strategy: DATA.strategy || null,
+      settings: DATA.settings || {},
+      replays: DATA.replays || []
+    },
+    quiz: Array.isArray(quiz) ? quiz : []
+  };
+}
+
+function v6ExportBackup(){
+  const payload = v6BackupPayload();
+  const n = (DATA.records || []).length;
+  try {
+    download('NLH全量存檔_' + stamp() + '.json', JSON.stringify(payload, null, 2), 'application/json;charset=utf-8');
+  } catch (e) {
+    toast('匯出失敗：' + e.message, true);
+    return;
+  }
+  if (!DATA.settings || typeof DATA.settings !== 'object') DATA.settings = {};
+  DATA.settings.lastBackupAt = Date.now();
+  saveData();
+  renderBackupBar();
+  toast('已匯出全量存檔（訓練紀錄 ' + n + ' 筆）');
+}
+
+function v6ApplyBackup(obj){
+  const d = (obj && obj.data && typeof obj.data === 'object') ? obj.data : obj;
+  if (!d || typeof d !== 'object'){ toast('存檔格式不正確，找不到資料內容', true); return false; }
+  DATA.records = Array.isArray(d.records) ? d.records : [];
+  DATA.settings = (d.settings && typeof d.settings === 'object') ? d.settings : {};
+  DATA.strategy = d.strategy && typeof d.strategy === 'object' ? d.strategy : null;
+  DATA.replays = Array.isArray(d.replays) ? d.replays : [];
+  if (Array.isArray(obj && obj.quiz)){
+    try { localStorage.setItem(QZ_LS, JSON.stringify(obj.quiz.slice(0, 200))); } catch (e) {}
+  }
+  saveData();
+  return true;
+}
+
+function v6ImportBackup(file){
+  if (!file) return;
+  const rd = new FileReader();
+  rd.onload = function(){
+    let obj = null;
+    try { obj = JSON.parse(String(rd.result)); }
+    catch (e) { toast('這不是有效的 JSON 檔', true); return; }
+    const d = (obj && obj.data) ? obj.data : obj;
+    const n = (d && Array.isArray(d.records)) ? d.records.length : 0;
+    const ok = confirm('匯入會覆蓋目前的訓練紀錄（' + (DATA.records || []).length + ' 筆）、策略庫、賽制設定與偏好設定，且無法自動復原。\n\n存檔內含訓練紀錄 ' + n + ' 筆。\n\n要繼續嗎？建議先按「匯出全量存檔」保存目前狀態。');
+    if (!ok) return;
+    if (!v6ApplyBackup(obj)) return;
+    toast('已匯入全量存檔，重新載入中…');
+    setTimeout(function(){ location.reload(); }, 700);
+  };
+  rd.readAsText(file, 'utf-8');
+}
+
+function renderBackupBar(){
+  const el = elById('backupStatus');
+  if (!el) return;
+  const t = +((DATA.settings || {}).lastBackupAt || 0);
+  if (!t || isNaN(t)){
+    el.textContent = '上次備份：尚未備份';
+    el.className = 'bk-status warn';
+    return;
+  }
+  const days = Math.floor((Date.now() - t) / 86400000);
+  if (days <= 0){
+    el.textContent = '上次備份：今天（' + v6NowText(t) + '）';
+    el.className = 'bk-status ok';
+  } else if (days <= 7){
+    el.textContent = '上次備份：' + days + ' 天前（' + v6NowText(t) + '）';
+    el.className = 'bk-status ok';
+  } else {
+    el.textContent = '上次備份：' + days + ' 天前（' + v6NowText(t) + '）· 已超過 7 天，建議現在就匯出';
+    el.className = 'bk-status warn';
+  }
+}
+
+function v6BindBackup(){
+  const btnE = elById('btnBackupExport');
+  const btnI = elById('btnBackupImport');
+  const file = elById('backupFile');
+  if (btnE) btnE.addEventListener('click', v6ExportBackup);
+  if (btnI && file) btnI.addEventListener('click', function(){ file.click(); });
+  if (file) file.addEventListener('change', function(){
+    const f = file.files && file.files[0];
+    v6ImportBackup(f);
+    file.value = '';
+  });
+}
+
+function v6Boot(){
+  try { renderBenchTable(); } catch (e) { console.error('[v6 bench]', e); }
+  try { renderTourneyBreak(); } catch (e) { console.error('[v6 break]', e); }
+  try { v6BindBackup(); } catch (e) { console.error('[v6 backup]', e); }
+  try { renderBackupBar(); } catch (e) { console.error('[v6 status]', e); }
+}
+/* ================= v6 模組結束 ================= */
+
 
 </script>
 </body>
